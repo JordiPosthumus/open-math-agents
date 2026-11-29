@@ -1,64 +1,59 @@
 import FormalConjectures.Millennium.BSD
 
 -- Reduction WeierstrassCurve.Affine.Rat.strongBSD.R1 of the Birch and Swinnerton-Dyer (BSD)
--- Conjecture -- strong BSD over Q. Each H becomes its own step once this file is accepted;
--- proving all of them closes the problem.
+-- Conjecture -- strong BSD over Q.
+-- Each H becomes its own step once this file is accepted; proving all of them closes the problem.
 --
--- `StrongBSD E` (BSD.lean line 84) is by definition the conjunction, inside an existential over a
--- meromorphic continuation L of the L-function, of
+-- `StrongBSD E` (BSD.lean line 84) is, by definition, the conjunction inside an existential over a
+-- meromorphic continuation L of the L-function of
 --   HasMeromorphicContinuation E L
 --   && meromorphicOrderAt L 1 = finrank Z E.Point
 --   && Finite E.tateShafarevich
 --   && meromorphicTrailingCoeffAt L 1 = bsdQuotient E.
--- Each conjunct is independently meaningful, so we split it one hypothesis per conjunct,
--- plus Mordell-Weil:
---   H1 Mordell-Weil: a KNOWN theorem, and needed, because Point.regulator E (hence bsdQuotient E)
---      is gated on finiteness of E.Point modulo torsion.
---   H2 existence of the meromorphic continuation: over Q a KNOWN theorem (modularity:
---      Wiles-Taylor, Breuil-Conrad-Diamond-Taylor).
---   H3 finiteness of the Tate-Shafarevich group: open.
---   H4 analytic rank equals algebraic rank: the content of WEAK BSD.
---   H5 the leading coefficient equals the BSD quotient: the content of STRONG BSD,
+-- The four hypotheses below are exactly the four conjuncts, one per hypothesis. Each is an
+-- independently meaningful statement and none mentions the target, `main`, or another H:
+--   H1 existence of the meromorphic continuation. Over Q this is a KNOWN theorem (modularity:
+--      Wiles--Taylor, Breuil--Conrad--Diamond--Taylor).
+--   H2 finiteness of the Tate--Shafarevich group. Open.
+--   H3 the order of vanishing at s = 1 is the algebraic rank. This is the content of WEAK BSD.
+--   H4 the leading coefficient is the BSD quotient. This is the content of STRONG BSD:
 --      L^(r)(E,1)/r! = #Sha * Omega * R * prod c_p / (#E_tor)^2.
--- H4 and H5 are quantified over EVERY meromorphic continuation, so they are not
--- convention-dependent and do not smuggle in existence (that is H2's job); by
--- HasseWeil.HasMeromorphicContinuation.unique any two continuations agree.
+-- H3 and H4 are quantified over EVERY meromorphic continuation. They are therefore not
+-- convention-dependent and do not smuggle in existence -- that is H1's job; by
+-- HasseWeil.HasMeromorphicContinuation.unique any two continuations agree, so both are statements
+-- about the L-function itself. `main` assembles the four conjuncts and is pure logic.
 --
 
 namespace OMA.R_WeierstrassCurve_Affine_Rat_strongBSD_R1
 
 open WeierstrassCurve.Affine
 
-/-- Mordell--Weil over ℚ: the Mordell--Weil group is a finite module over `ℤ`. -/
-def H1 : Prop :=
-  ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point
-
 /-- The L-function of `E` admits a meromorphic continuation to `ℂ`. -/
-def H2 : Prop :=
+def H1 : Prop :=
   ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],
     ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L
 
 /-- Finiteness of the Tate--Shafarevich group. -/
-def H3 : Prop :=
+def H2 : Prop :=
   ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Finite E.tateShafarevich
 
 /-- Weak BSD: the order of vanishing of `L` at `s = 1` is the algebraic rank. -/
-def H4 : Prop :=
+def H3 : Prop :=
   ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),
     HasseWeil.HasMeromorphicContinuation E L →
       meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
 
 /-- Strong BSD: the leading coefficient of `L` at `s = 1` is the BSD quotient. -/
-def H5 : Prop :=
+def H4 : Prop :=
   ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),
     HasseWeil.HasMeromorphicContinuation E L →
       meromorphicTrailingCoeffAt L 1 = NumberField.bsdQuotient E
 
-theorem main : H1 → H2 → H3 → H4 → H5 →
+theorem main : H1 → H2 → H3 → H4 →
     type_of% @WeierstrassCurve.Affine.Rat.strongBSD := by
-  intro h1 h2 h3 h4 h5 E hE
+  intro h1 h2 h3 h4 E hE
   haveI := hE
-  obtain ⟨L, hL⟩ := h2 E
-  exact ⟨L, hL, h4 E L hL, h3 E, h5 E L hL⟩
+  obtain ⟨L, hL⟩ := h1 E
+  exact ⟨L, hL, h3 E L hL, h2 E, h4 E L hL⟩
 
 end OMA.R_WeierstrassCurve_Affine_Rat_strongBSD_R1
