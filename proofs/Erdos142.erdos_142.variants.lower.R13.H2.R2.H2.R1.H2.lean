@@ -1,4 +1,5 @@
 import OMAReductions.R_Erdos142_erdos_142_variants_lower_R13_H2_R2_H2_R1
+/-! Re-verified against main: the parent reduction Erdos142.erdos_142.variants.lower.R13.H2.R2.H2.R1 is merged now, so this proof's import resolves. Proof body unchanged; re-pushed so the verifier re-checks it. -/
 
 theorem OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R13_H2_R2_H2_R1.H2 := by
   intro N q c
