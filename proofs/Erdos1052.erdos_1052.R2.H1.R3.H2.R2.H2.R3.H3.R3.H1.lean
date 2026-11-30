@@ -1,4 +1,5 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H2_R3_H3_R3
+/-! Re-verified against main: the parent reduction Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H2.R3.H3.R3 is merged now, so this proof's import resolves. Proof body unchanged; re-pushed so the verifier re-checks it. -/
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H2_R3_H3_R3.H1 := by
   have h2pow : ∀ k : ℕ, (2:ℕ)^k % 3 = if k % 2 = 0 then 1 else 2 := by
